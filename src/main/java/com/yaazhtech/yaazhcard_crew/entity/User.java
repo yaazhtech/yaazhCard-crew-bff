@@ -13,8 +13,6 @@ public class User {
     private String email;
     private String fullName;
     private String password;
-    private String googleId;
-    private String authProvider;
     private String createdAt;
 
     public User() {
@@ -55,24 +53,6 @@ public class User {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    @DynamoDBAttribute(attributeName = "googleId")
-    public String getGoogleId() {
-        return googleId;
-    }
-
-    public void setGoogleId(String googleId) {
-        this.googleId = googleId;
-    }
-
-    @DynamoDBAttribute(attributeName = "authProvider")
-    public String getAuthProvider() {
-        return authProvider;
-    }
-
-    public void setAuthProvider(String authProvider) {
-        this.authProvider = authProvider;
     }
 
     @DynamoDBAttribute(attributeName = "createdAt")

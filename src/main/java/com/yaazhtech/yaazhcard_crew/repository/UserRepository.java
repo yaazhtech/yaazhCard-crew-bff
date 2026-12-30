@@ -11,7 +11,5 @@ public interface UserRepository extends CrudRepository<User, String> {
 
     Optional<User> findByEmail(String email);
 
-    Optional<User> findByGoogleId(String googleId);
-
     boolean existsByEmail(String email);
 }

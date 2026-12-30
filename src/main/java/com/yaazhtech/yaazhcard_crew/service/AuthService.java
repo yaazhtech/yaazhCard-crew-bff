@@ -4,7 +4,6 @@ import com.yaazhtech.yaazhcard_crew.dto.request.LoginRequest;
 import com.yaazhtech.yaazhcard_crew.dto.request.SignupRequest;
 import com.yaazhtech.yaazhcard_crew.dto.response.AuthResponse;
 import com.yaazhtech.yaazhcard_crew.dto.response.UserResponse;
-import com.yaazhtech.yaazhcard_crew.entity.AuthProvider;
 import com.yaazhtech.yaazhcard_crew.entity.User;
 import com.yaazhtech.yaazhcard_crew.exception.EmailAlreadyExistsException;
 import com.yaazhtech.yaazhcard_crew.repository.UserRepository;
@@ -47,7 +46,6 @@ public class AuthService {
 
         user.setFullName(request.getFullName().trim());
         user.setEmail(normalizedEmail);
-        user.setAuthProvider(AuthProvider.LOCAL.toString());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         User savedUser = userRepository.save(user);

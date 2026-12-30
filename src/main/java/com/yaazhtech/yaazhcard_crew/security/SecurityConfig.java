@@ -48,8 +48,7 @@ public class SecurityConfig {
                         .antMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/signup",
-                                "/api/auth/login",
-                                "/api/auth/google"
+                                "/api/auth/login"
                         ).permitAll()
                         .antMatchers(
                                 "/error"

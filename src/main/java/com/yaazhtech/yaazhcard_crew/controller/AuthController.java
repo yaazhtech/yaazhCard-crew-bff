@@ -1,11 +1,10 @@
 package com.yaazhtech.yaazhcard_crew.controller;
 
-import com.yaazhtech.yaazhcard_crew.dto.request.GoogleAuthRequest;
 import com.yaazhtech.yaazhcard_crew.dto.request.LoginRequest;
 import com.yaazhtech.yaazhcard_crew.dto.request.SignupRequest;
 import com.yaazhtech.yaazhcard_crew.dto.response.AuthResponse;
 import com.yaazhtech.yaazhcard_crew.service.AuthService;
-import com.yaazhtech.yaazhcard_crew.service.GoogleAuthService;
+
 import javax.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,8 +23,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService authService;
-    private final GoogleAuthService googleAuthService;
-
 
     @PostMapping("/signup")
     public ResponseEntity<AuthResponse> signup(@Valid @RequestBody SignupRequest request) {
@@ -39,15 +36,6 @@ public class AuthController {
 
         return ResponseEntity.ok(
                 authService.login(request)
-        );
-    }
-
-    @PostMapping("/google")
-    public ResponseEntity<AuthResponse> googleLogin(
-            @Valid @RequestBody GoogleAuthRequest request
-    ) {
-        return ResponseEntity.ok(
-                googleAuthService.authenticate(request)
         );
     }
 
